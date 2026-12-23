@@ -1,0 +1,6 @@
+#!/bin/sh
+# Changes the wallpaper of the page outside this machine, or opens its picker
+case $1 in
+-h | --help) echo 'usage: wallpaper [dusk | city | tide | pines | dunes | aurora]'; exit ;;
+esac
+printf 'wallpaper\t%s\n' "$(printf %s "$1" | tr '\n\t' '  ' | cut -c1-40)" > /run/desktop

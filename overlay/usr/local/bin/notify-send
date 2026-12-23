@@ -1,0 +1,16 @@
+#!/bin/sh
+# A notification on the page outside this machine
+usage() { echo 'usage: notify-send TITLE [TEXT]'; exit "$1"; }
+while [ $# -gt 0 ]; do
+	case $1 in
+	-h | --help) usage 0 ;;
+	--) shift; break ;;
+	-u | -t | -i | -a | -c | -r | --urgency | --expire-time | --icon | --app-name | --category | --hint) # the real one takes these
+		shift; [ $# -gt 0 ] && shift ;;
+	-?*) shift ;;
+	*) break ;;
+	esac
+done
+[ -n "$1" ] || usage 1 >&2
+flat() { printf %s "$1" | tr '\n\t' '  ' | cut -c1-"$2"; }
+printf 'notify\t%s\t%s\n' "$(flat "$1" 80)" "$(flat "$2" 240)" > /run/desktop

@@ -1,0 +1,9 @@
+QuantumLauncher by Mrmayman
+Wine by WineHQ
+rustup by the Rust project
+Lito by litocpp, a build tool for C++ modules
+sonora by sonorahq
+filthy-rich by hitblast
+wallr by programmersd21
+waywallen by waywallen
+ytm-rs by grapedjuice

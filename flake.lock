@@ -1,0 +1,95 @@
+{
+  "nodes": {
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1797493581,
+        "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "ping-pong": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1754205249,
+        "narHash": "sha256-PuQy2M2qvH/kXYwhyeK7UuIWiGgkSW0KXLSRsNqGFlk=",
+        "owner": "Sreehari425",
+        "repo": "ping-pong",
+        "rev": "8c1381ea87d271f8a4251494ac64424b8ef9c4fd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Sreehari425",
+        "repo": "ping-pong",
+        "type": "github"
+      }
+    },
+    "presenceforge": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1785934795,
+        "narHash": "sha256-dKsdotTCAjujiBaIPAhHBvF54eO1A0fbTMIwPkEs5gk=",
+        "owner": "Sreehari425",
+        "repo": "presenceforge",
+        "rev": "ae9c89c4a645b9339c7c74ee3fba28e3e8221554",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Sreehari425",
+        "repo": "presenceforge",
+        "type": "github"
+      }
+    },
+    "q6w": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1776529956,
+        "narHash": "sha256-wAa5RvGDRjmQWyOf0SNBNcPC5FA/nc/5IoqkR7bfi70=",
+        "owner": "Sreehari425",
+        "repo": "q6w",
+        "rev": "f2b276fed39dc6a2e8dca2787987475d82763478",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Sreehari425",
+        "repo": "q6w",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs",
+        "ping-pong": "ping-pong",
+        "presenceforge": "presenceforge",
+        "q6w": "q6w",
+        "saeos": "saeos"
+      }
+    },
+    "saeos": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797516576,
+        "narHash": "sha256-Lv3ld51bvw5WXWQIeh3OskGK97sVfztxkKIXDLWmMZQ=",
+        "owner": "sae-os",
+        "repo": "saeos",
+        "rev": "75da08e878aa5e308a02f09911ab62eeb79c8e72",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sae-os",
+        "repo": "saeos",
+        "type": "github"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

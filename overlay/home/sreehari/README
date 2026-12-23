@@ -1,0 +1,33 @@
+hey, this is a real linux vm running in your browser :)
+
+feel free to explore, nerds.
+
+  ls           - list files
+  cat <file>   - read a file
+  cd projects  - check out some of my projects
+  uname -a     - kernel info
+  whoami       - you know who
+  fetch        - the picture everyone screenshots
+  vim, hx      - edit something
+  htop         - see what's running
+  nethack      - lose an afternoon
+
+this machine can also reach out of its window:
+
+  notify-send hi       - a notification on the desktop
+  wallpaper aurora     - change the wallpaper
+
+  cat credits.txt        - everyone whose work this is
+
+---
+## NOTE on Projects
+Some of the repos included in the `projects/` directory might be outdated :)
+It's recommended to check out their respective links on GitHub/Codeberg:
+
+- [presenceforge](https://github.com/Sreehari425/presenceforge.git)
+- [q6w](https://github.com/Sreehari425/q6w.git)
+- [ping-pong](https://github.com/Sreehari425/ping-pong.git)
+- [saeos](https://github.com/sae-os/saeos)
+
+have fun!
+  -- sreehari

@@ -1,0 +1,27 @@
+#!/bin/sh
+# What this machine is made of, next to a picture of the desktop it's on
+read -r up _ < /proc/uptime
+up=${up%.*}
+mem() { awk -v k="$1:" '$1 == k { print int($2 / 1024) }' /proc/meminfo; }
+total=$(mem MemTotal)
+used=$((total - $(mem MemAvailable)))
+size=$(stty size 2>/dev/null)
+
+e=$(printf '\033')
+b="$e[1;34m" c="$e[1;36m" m="$e[1;35m" n="$e[0m"
+row() { printf '  %s  %s%-9s%s%s\n' "$1" "$b" "$2" "$n" "$3"; }
+
+echo
+row "$b╭───────╮$c╭───────╮$n" "$(id -un)" "at $(hostname)"
+row "$b│       │$c│ ${m}>_$c    │$n" os "BusyBox, built with Nix"
+row "$b│       │$c│       │$n" kernel "$(uname -sr)"
+row "$b│       │$c╰───────╯$n" host "v86, in your browser"
+row "$b│       │$m╭───────╮$n" uptime "$((up / 60))m $((up % 60))s"
+row "$b│       │$m│       │$n" memory "${used} of ${total} MB"
+row "$b│       │$m│       │$n" window "${size#* }x${size% *}"
+row "$b╰───────╯$m╰───────╯$n" shell "ash"
+printf '\n  '
+for i in 0 1 2 3 4 5 6 7; do printf '%s[4%dm   ' "$e" $i; done
+printf '%s\n  ' "$n"
+for i in 0 1 2 3 4 5 6 7; do printf '%s[10%dm   ' "$e" $i; done
+printf '%s\n\n' "$n"

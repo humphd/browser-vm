@@ -1,0 +1,6 @@
+export PATH=/usr/local/bin:/bin:/sbin:/usr/bin:/usr/sbin:/opt/bin
+export PS1='\u@\h:\w$ '
+export TERMINFO=/usr/share/terminfo
+export VIMRUNTIME=/usr/share/vim
+export EDITOR=vim PAGER=less
+export HELIX_RUNTIME=/opt/share/helix

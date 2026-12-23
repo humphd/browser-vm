@@ -1,0 +1,6 @@
+# See-through, and in the wallpaper's colours. Try :theme gruvbox
+theme = "base16_transparent"
+
+[editor]
+# There are no language servers in here to wait for
+lsp.enable = false

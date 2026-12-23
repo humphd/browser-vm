@@ -1,0 +1,11 @@
+# BusyBox init. Format: <tty>::<action>:<process>
+::sysinit:/etc/init.d/rcS
+
+# One pty per window on the page, over the virtio console. Only v86 has one, so
+# anywhere else this just waits.
+::respawn:/bin/sh -c 'until [ -e /dev/hvc1 ]; do sleep 0.2; done; exec deskd /dev/hvc1'
+
+# A spare prompt on the serial line, for when you boot this in QEMU
+ttyS0::askfirst:/bin/login -f sreehari
+
+::ctrlaltdel:/bin/true

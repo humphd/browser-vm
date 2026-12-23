@@ -1,0 +1,16 @@
+[package]
+name = "deskd"
+version = "0.1.0"
+edition = "2021"
+description = "Gives every terminal window on the page its own pty inside the VM"
+license = "MIT"
+
+[dependencies]
+libc = "0.2"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

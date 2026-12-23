@@ -1,0 +1,15 @@
+#!/bin/sh
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev 2>/dev/null
+mkdir -p /dev/pts /dev/shm
+mount -t devpts -o gid=5,mode=620,ptmxmode=666 devpts /dev/pts
+mount -t tmpfs -o mode=1777 tmpfs /dev/shm
+mount -t tmpfs -o mode=1777 tmpfs /tmp
+mount -t tmpfs -o mode=755,nosuid,nodev tmpfs /run
+hostname -F /etc/hostname
+chown -R sreehari:sreehari /home/sreehari
+
+# The bigger apps. The page only downloads a file here when something reads it.
+mount -t 9p -o trans=virtio,version=9p2000.L,ro,cache=loose host9p /opt 2>/dev/null ||
+	echo "rcS: no shared files, so the bigger apps are missing"

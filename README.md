@@ -2,18 +2,61 @@
 
 This is a customized Buildroot tree specifically built for my portfolio terminal at [Sreehari425.github.io](https://sreehari425.github.io/). It generates a lightweight Linux x86 VM ISO that boots in the browser via WebAssembly
 
-## Quick Start (Build the ISO)
+## Quick Start
 
-> **Warning:** This build process assumes you have Docker and standard build tools installed on your system.
-
-To build the custom ISO yourself, simply run:
+You need [Nix](https://nixos.org/download/) with flakes enabled. Nothing else: no Docker, no Buildroot.
 
 ```bash
-mkdir -p dist
-
-./build.sh
+nix build .#web     # everything the site serves from its vm/ folder
+nix run .#run       # boot the same thing in QEMU, in this terminal
+nix build .#iso     # a CD image, for real machines and other emulators
 ```
-When finished, the ISO will be at `./dist/v86-linux.iso`.
+
+The first build compiles a 32-bit GCC and Rust, so give it an hour. After that, only what you changed is rebuilt.
+
+To put a new image on the site:
+
+```bash
+cp -rL --no-preserve=mode result/. ../Sreehari425.github.io/vm/
+```
+
+(Delete the old `vm/files` first, or files that are no longer used stay behind.)
+
+## Where things are
+
+| Path | What it is |
+|---|---|
+| `nix/apps.nix` | the programs the site's launcher offers. **Add one here** and nowhere else |
+| `overlay/` | copied over the root filesystem last, so your files win |
+| `kernel/v86.config` | the few kernel options v86 needs, on top of `tinyconfig` |
+| `agent/` | `deskd`, which gives every window on the page its own terminal |
+| `nix/` | how each part is built |
+| `flake.nix` | the pinned inputs, including the projects in `~/projects` |
+
+### Adding a program
+
+Add an entry to `nix/apps.nix` with a name, a comment, the command, and which files it needs. It becomes a `.desktop` file in `/etc/applications`. When the VM boots, it sends that list to the page, so the site needs no change. A `.desktop` file in `overlay/etc/applications/` works too.
+
+With `lazy = true` the program isn't part of the image. It goes in `/opt`, which v86 serves over 9p, and the browser downloads it the first time someone opens it. Use that for anything big.
+
+### How the windows work
+
+`deskd` opens a pty for each window and sends all of them down one virtio console (`/dev/hvc1`). The messages are described in `agent/src/frame.rs`; the page's half is `vm.js` in the site's repo.
+
+Programs can also ask the page for things by writing a line to `/run/desktop`: a verb and its arguments, separated by tabs. `notify-send`, `wallpaper` and `poweroff` in `overlay/usr/local/bin/` are small scripts that do this. To add a verb, handle it in `ASKS` in `vm.js`; the agent passes on whatever it's given.
+
+## Tests
+
+```bash
+nix flake check                                      # the agent's unit tests
+agent/tests/run.sh path/to/deskd                     # the agent against a pretend page
+node tests/v86.cjs ../Sreehari425.github.io result   # boot in v86 and open every app
+node tests/stress.cjs ../Sreehari425.github.io result 45 "vim README" i hello   # keep one app busy
+```
+
+## The old build
+
+`Dockerfile`, `build.sh` and `buildroot-v86/` are the previous Buildroot 2021.02 build, kept for now. Everything below describes that one.
 
 ---
 

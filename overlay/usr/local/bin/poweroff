@@ -1,0 +1,3 @@
+#!/bin/sh
+# The page owns the machine, so ask it to switch off
+echo poweroff > /run/desktop
